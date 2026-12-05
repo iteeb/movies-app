@@ -1,0 +1,32 @@
+<ion-content [fullscreen]="true" class="signin-content">
+  <div class="signin-container">
+    <div class="signin-header">
+      <ion-icon name="film" class="logo"></ion-icon>
+      <h1>MovieMatch</h1>
+      <p>Content de te revoir !</p>
+    </div>
+
+    <form [formGroup]="signinForm" (ngSubmit)="submitHandler()">
+      <ion-input fill="outline" label="Email" labelPlacement="floating" type="email" formControlName="email">
+        <ion-icon slot="start" name="mail" aria-hidden="true"></ion-icon>
+      </ion-input>
+      @if (signinForm.get('email')?.invalid && signinForm.get('email')?.dirty) {
+      <div class="error">Email invalide</div>
+      }
+
+      <ion-input fill="outline" label="Mot de passe" labelPlacement="floating" type="password"
+        formControlName="password">
+        <ion-icon slot="start" name="lock-closed" aria-hidden="true"></ion-icon>
+      </ion-input>
+
+      <ion-button type="submit" expand="block" shape="round" [disabled]="signinForm.invalid">
+        <ion-icon slot="start" name="log-in"></ion-icon>
+        Se connecter
+      </ion-button>
+
+      <ion-button expand="block" fill="clear" routerLink="/signup">
+        Pas de compte ? S'inscrire
+      </ion-button>
+    </form>
+  </div>
+</ion-content>

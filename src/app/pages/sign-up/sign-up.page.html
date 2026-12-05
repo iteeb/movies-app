@@ -1,0 +1,74 @@
+<ion-content [fullscreen]="true" class="signup-content">
+  <div class="signup-container">
+    <div class="signup-header">
+      <ion-icon name="film" class="logo"></ion-icon>
+      <h1>MovieMatch</h1>
+      <p>Crée ton compte et trouve des gens qui aiment les mêmes films</p>
+    </div>
+
+    <form [formGroup]="signUpForm" (ngSubmit)="submitHandler()">
+      
+      <div class="photo-zone" (click)="presentActionSheet()">
+        @if (photo() == '') {
+        <div class="avatar avatar-vide">
+          <ion-icon name="camera"></ion-icon>
+        </div>
+        } @else {
+        <img class="avatar" [src]="photo()" />
+        }
+        <span class="photo-text">
+          {{ photo() == '' ? 'Ajouter une photo' : 'Changer la photo' }}
+        </span>
+      </div>
+
+       
+      <ion-input fill="outline" label="Nom" labelPlacement="floating" formControlName="nom">
+        <ion-icon slot="start" name="person" aria-hidden="true"></ion-icon>
+      </ion-input>
+      @if (signUpForm.get('nom')?.invalid && signUpForm.get('nom')?.dirty) {
+      <div class="error">Le nom est obligatoire</div>
+      }
+
+       
+      <ion-input fill="outline" label="Prénom" labelPlacement="floating" formControlName="prenom">
+        <ion-icon slot="start" name="person" aria-hidden="true"></ion-icon>
+      </ion-input>
+      @if (signUpForm.get('prenom')?.invalid &&
+      signUpForm.get('prenom')?.dirty) {
+      <div class="error">Le prénom est obligatoire</div>
+      }
+
+       
+      <ion-input fill="outline" label="Age" labelPlacement="floating" type="number" formControlName="age">
+        <ion-icon slot="start" name="calendar" aria-hidden="true"></ion-icon>
+      </ion-input>
+      @if (signUpForm.get('age')?.invalid && signUpForm.get('age')?.dirty) {
+      <div class="error">L'âge est obligatoire (minimum 10)</div>
+      }
+
+      
+      <ion-input fill="outline" label="Email" labelPlacement="floating" type="email" formControlName="email">
+        <ion-icon slot="start" name="mail" aria-hidden="true"></ion-icon>
+      </ion-input>
+      @if (signUpForm.get('email')?.invalid && signUpForm.get('email')?.dirty)
+      {
+      <div class="error">Email invalide</div>
+      }
+
+       
+      <ion-input fill="outline" label="Mot de passe" labelPlacement="floating" type="password"
+        formControlName="password">
+        <ion-icon slot="start" name="lock-closed" aria-hidden="true"></ion-icon>
+      </ion-input>
+      @if (signUpForm.get('password')?.invalid &&
+      signUpForm.get('password')?.dirty) {
+      <div class="error">Au moins 6 caractères</div>
+      }
+
+      <ion-button type="submit" expand="block" shape="round" [disabled]="signUpForm.invalid">
+        <ion-icon slot="start" name="person-add"></ion-icon>
+        S'inscrire
+      </ion-button>
+    </form>
+  </div>
+</ion-content>

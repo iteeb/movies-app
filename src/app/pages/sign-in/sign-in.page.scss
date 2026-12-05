@@ -1,0 +1,64 @@
+ion-content.signin-content {
+    --background: linear-gradient(180deg, #141414 0%, #1f0a0a 100%);
+}
+
+.signin-container {
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 60px 20px 40px;
+}
+
+.signin-header {
+    text-align: center;
+    margin-bottom: 32px;
+
+    .logo {
+        font-size: 64px;
+        color: #e50914;
+    }
+
+    h1 {
+        margin: 4px 0;
+        color: #ffffff;
+        font-weight: 800;
+        letter-spacing: 1px;
+    }
+
+    p {
+        margin: 0;
+        color: #b3b3b3;
+        font-size: 14px;
+    }
+}
+
+ion-input {
+    --color: #ffffff;
+    --border-color: #444444;
+    --highlight-color-focused: #e50914;
+    --padding-start: 12px;
+    margin-top: 14px;
+
+    ion-icon {
+        color: #e50914;
+        margin-right: 8px;
+    }
+}
+
+.error {
+    color: #ff6b6b;
+    font-size: 12px;
+    margin: 4px 4px 0;
+}
+
+ion-button {
+    --background: #e50914;
+    --color: #ffffff;
+    margin-top: 24px;
+    font-weight: 700;
+}
+
+ion-button[fill='clear'] {
+    --background: transparent;
+    --color: #f5c518;
+    margin-top: 8px;
+}

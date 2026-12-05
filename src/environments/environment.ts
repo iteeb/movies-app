@@ -4,6 +4,7 @@
 
 export const environment = {
   production: false,
+  tmdbApiKey: 'cc602cf35e6f621e6bc295bf3b4eed06',
   
   firebase: {
     apiKey: 'AIzaSyDRZ9XkGRaQP-QkuRwZHRED9-AYbckK18o',

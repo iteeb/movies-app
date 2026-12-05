@@ -10,4 +10,12 @@ export const routes: Routes = [
     redirectTo: 'home',
     pathMatch: 'full',
   },
+  {
+    path: 'signup',
+    loadComponent: () => import('./pages/sign-up/sign-up.page').then((m) => m.SignUpPage),
+  },
+  {
+    path: 'signin',
+    loadComponent: () => import('./pages/sign-in/sign-in.page').then((m) => m.SignInPage),
+  },
 ];
