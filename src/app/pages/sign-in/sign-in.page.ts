@@ -47,9 +47,9 @@ export class SignInPage implements OnInit {
         this.presentToast('Connexion réussie', 'success');
         this.router.navigate(['/home']);
       })
-      .catch((e) => {
-        if (e.message == 'Votre compte est désactivé') {
-          this.presentToast(e.message, 'danger');
+      .catch((err) => {
+        if (err.message == 'Votre compte est désactivé') {
+          this.presentToast(err.message, 'danger');
         } else {
           this.presentToast('Email ou mot de passe incorrect', 'danger');
         }

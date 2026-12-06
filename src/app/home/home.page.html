@@ -1,21 +1,44 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title> Blank </ion-title>
+    <ion-title>MovieMatch</ion-title>
+    <ion-button slot="end" fill="clear" (click)="allerFavoris()">
+      <ion-icon slot="icon-only" name="heart"></ion-icon>
+    </ion-button>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <div class="ion-margin">
+    <ion-button (click)="importer()" fill="outline" expand="block">
+      Importer des films 
+    </ion-button>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>
-      Start with Ionic
-      <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a>
-    </p>
+    @if (tabMovies().length == 0) {
+    <p class="ion-text-center">Aucun film pour le moment</p>
+    }
+
+    <ion-grid>
+      <ion-row>
+        @for (film of tabMovies(); track film.id) {
+        <ion-col size="6" size-md="4" size-lg="3">
+          <ion-card>
+            <img [src]="film.affiche" />
+            <ion-card-header>
+              <ion-card-title class="titre">{{ film.titre }}</ion-card-title>
+              <ion-card-subtitle>{{ film.annee }}</ion-card-subtitle>
+            </ion-card-header>
+            <ion-card-content>
+              @for (g of film.genres; track g) {
+              <ion-chip color="danger">{{ g }}</ion-chip>
+              }
+            </ion-card-content>
+            <ion-button fill="clear" (click)="toggleFavori(film)">
+              <ion-icon slot="icon-only" color="danger" [name]="favIds().includes(film.id) ? 'heart' : 'heart-outline'"></ion-icon>
+            </ion-button>
+          </ion-card>
+        </ion-col>
+        }
+      </ion-row>
+    </ion-grid>
   </div>
 </ion-content>

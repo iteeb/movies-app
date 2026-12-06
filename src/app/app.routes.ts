@@ -18,4 +18,8 @@ export const routes: Routes = [
     path: 'signin',
     loadComponent: () => import('./pages/sign-in/sign-in.page').then((m) => m.SignInPage),
   },
+  {
+    path: 'favorites',
+    loadComponent: () => import('./pages/favorites/favorites.page').then((m) => m.FavoritesPage),
+  },
 ];

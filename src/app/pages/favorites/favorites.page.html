@@ -1,0 +1,42 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-button slot="start" fill="clear" (click)="retour()">
+      <ion-icon slot="icon-only" name="arrow-back"></ion-icon>
+    </ion-button>
+    <ion-title>Mes favoris</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="ion-margin">
+    @if (tabFavoris().length == 0) {
+    <p class="ion-text-center">Tu n'as pas encore de films favoris</p>
+    }
+
+    <ion-grid>
+      <ion-row>
+        @for (film of tabFavoris(); track film.id) {
+        <ion-col size="6" size-md="4" size-lg="3">
+          <ion-card>
+            @if (film.affiche) {
+            <img [src]="film.affiche" />
+            }
+            <ion-card-header>
+              <ion-card-title class="titre">{{ film.titre }}</ion-card-title>
+              <ion-card-subtitle>{{ film.annee }}</ion-card-subtitle>
+            </ion-card-header>
+            <ion-card-content>
+              @for (genre of film.genres; track genre) {
+              <ion-chip color="danger">{{ genre }}</ion-chip>
+              }
+              <ion-button fill="clear" (click)="retirer(film)">
+                <ion-icon slot="icon-only" color="danger" name="heart"></ion-icon>
+              </ion-button>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+        }
+      </ion-row>
+    </ion-grid>
+  </div>
+</ion-content>
