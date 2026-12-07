@@ -1,18 +1,27 @@
-<ion-header>
+ <ion-header>
   <ion-toolbar>
     <ion-title>MovieMatch</ion-title>
     <ion-button slot="end" fill="clear" (click)="allerFavoris()">
       <ion-icon slot="icon-only" name="heart"></ion-icon>
+    </ion-button>
+    @if (isAdmin()) {
+    <ion-button slot="end" fill="clear" (click)="allerAdmin()">
+      <ion-icon slot="icon-only" name="settings"></ion-icon>
+    </ion-button>
+    }
+    <ion-button slot="end" fill="clear" (click)="logout()">
+      <ion-icon slot="icon-only" name="log-out"></ion-icon>
     </ion-button>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
   <div class="ion-margin">
+    @if (isAdmin()) {
     <ion-button (click)="importer()" fill="outline" expand="block">
       Importer des films 
     </ion-button>
-
+  }
     @if (tabMovies().length == 0) {
     <p class="ion-text-center">Aucun film pour le moment</p>
     }
@@ -28,8 +37,8 @@
               <ion-card-subtitle>{{ film.annee }}</ion-card-subtitle>
             </ion-card-header>
             <ion-card-content>
-              @for (g of film.genres; track g) {
-              <ion-chip color="danger">{{ g }}</ion-chip>
+              @for (genre of film.genres; track genre) {
+              <ion-chip color="danger">{{ genre }}</ion-chip>
               }
             </ion-card-content>
             <ion-button fill="clear" (click)="toggleFavori(film)">
@@ -41,4 +50,5 @@
       </ion-row>
     </ion-grid>
   </div>
-</ion-content>
+</ion-content> 
+

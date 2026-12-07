@@ -40,19 +40,18 @@ export class SignInPage implements OnInit {
 
   submitHandler() {
     let form = this.signinForm.value;
-
     this.authSer
       .signin(form.email, form.password)
-      .then(() => {
-        this.presentToast('Connexion réussie', 'success');
-        this.router.navigate(['/home']);
-      })
-      .catch((err) => {
-        if (err.message == 'Votre compte est désactivé') {
-          this.presentToast(err.message, 'danger');
+      .then((compteActif) => {
+        if (compteActif == true) {
+          this.presentToast('Connexion réussie', 'success');
+          this.router.navigate(['/home']);
         } else {
-          this.presentToast('Email ou mot de passe incorrect', 'danger');
+          this.presentToast('Votre compte est désactivé', 'danger');
         }
+      })
+      .catch(() => {
+        this.presentToast('Email ou mot de passe incorrect', 'danger');
       });
   }
 

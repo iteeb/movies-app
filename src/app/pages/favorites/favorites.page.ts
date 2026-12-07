@@ -71,13 +71,12 @@ export class FavoritesPage implements OnInit {
     this.tabFavoris.set(favs);
   }
 
-  async retirer(film: Movie) {
-    await this.favService.removeFavorite(film.id);
-    this.tabFavoris.update((liste) => liste.filter((fav) => fav.id != film.id));
-  }
+  retirer(i: number) {
+  this.favService.removeFavorite(this.tabFavoris()[i].id);
+  this.tabFavoris().splice(i, 1);
+}
 
   retour() {
     this.router.navigate(['/home']);
   }
 }
-

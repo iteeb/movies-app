@@ -15,7 +15,7 @@
 
     <ion-grid>
       <ion-row>
-        @for (film of tabFavoris(); track film.id) {
+        @for (film of tabFavoris(); track film.id ; let i = $index) {
         <ion-col size="6" size-md="4" size-lg="3">
           <ion-card>
             @if (film.affiche) {
@@ -29,7 +29,7 @@
               @for (genre of film.genres; track genre) {
               <ion-chip color="danger">{{ genre }}</ion-chip>
               }
-              <ion-button fill="clear" (click)="retirer(film)">
+              <ion-button fill="clear" (click)="retirer(i)">
                 <ion-icon slot="icon-only" color="danger" name="heart"></ion-icon>
               </ion-button>
             </ion-card-content>

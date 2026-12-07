@@ -25,6 +25,10 @@ import { IonIcon } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { heart, heartOutline, person } from 'ionicons/icons';
 import { FavoritesService } from '../services/favorites';
+import { UsersService } from '../services/users';
+import { settings } from 'ionicons/icons';
+import { Auth } from '../services/auth';
+import { logOut } from 'ionicons/icons';
 
 @Component({
   selector: 'app-home',
@@ -57,14 +61,20 @@ export class HomePage implements OnInit {
   pageTmdb = 1;
   private favSer = inject(FavoritesService);
   favIds = signal<any[]>([]);
+  private usersSer = inject(UsersService);
+  private authSer = inject(Auth);
+  isAdmin = signal(false);
 
   constructor() {
-    addIcons({ heart, heartOutline, person });
+    addIcons({ heart, heartOutline, person, settings, logOut });
   }
 
   ngOnInit() {
     onAuthStateChanged(getAuth(), (user) => {
       if (user) {
+        this.usersSer.getUserById(user.uid).then((user) => {
+          this.isAdmin.set(user && user.role == 'admin');
+        });
         this.chargerFilms();
         this.chargerFavoris();
       } else {
@@ -73,13 +83,19 @@ export class HomePage implements OnInit {
     });
   }
 
+  ionViewWillEnter() {
+    if (getAuth().currentUser) {
+      this.chargerFavoris();
+      this.chargerFilms();
+    }
+  }
+
   async chargerFilms() {
     let films = await this.movieSer.getAllMovies();
     this.tabMovies.set(films);
   }
 
-   
-  async importer() { 
+  async importer() {
     await this.movieSer.importFromTmdb(this.pageTmdb);
     console.log('Import terminé page', this.pageTmdb);
     this.pageTmdb++;
@@ -97,17 +113,32 @@ export class HomePage implements OnInit {
     this.favIds.set(favs.map((f) => f.id));
   }
 
-  async toggleFavori(film: Movie) {
-    if (this.favIds().includes(film.id)) {
-      await this.favSer.removeFavorite(film.id);
-      this.favIds.update((ids) => ids.filter((id) => id != film.id));
+  toggleFavori(film: Movie) {
+    let i = this.favIds().indexOf(film.id);
+
+    if (i != -1) {
+      this.favSer.removeFavorite(film.id);
+      this.favIds().splice(i, 1);
     } else {
-      await this.favSer.addFavorite(film);
-      this.favIds.update((ids) => [...ids, film.id]);
+      this.favSer.addFavorite(film);
+      this.favIds().push(film.id);
     }
   }
 
   allerFavoris() {
     this.router.navigate(['/favorites']);
   }
+
+  allerAdmin() {
+    this.router.navigate(['/admin']);
+  }
+  
+  logout() {
+    this.authSer.logout().then(() => {
+      this.router.navigate(['/signin']);
+    });
+  }
+ 
 }
+
+

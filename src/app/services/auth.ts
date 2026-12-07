@@ -31,14 +31,14 @@ export class Auth {
 
   async signin(email: any, password: any) {
     const result = await signInWithEmailAndPassword(this.auth, email, password);
-    const snap = await getDoc(doc(this.db, 'users', result.user.uid));
-    const user: any = snap.data();
+    const user: any = (await getDoc(doc(this.db, 'users', result.user.uid))).data();
 
     if (!user || user.active == false) {
       await signOut(this.auth);
-      throw new Error('Votre compte est désactivé');
+      return false;
     }
     this.currentUser = user;
+    return true;
   }
 
   async logout() {

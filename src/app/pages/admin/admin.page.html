@@ -1,0 +1,68 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-button slot="start" fill="clear" (click)="retour()">
+      <ion-icon slot="icon-only" name="arrow-back"></ion-icon>
+    </ion-button>
+    <ion-title>Espace admin</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="ion-margin">
+
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Ajouter un film</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <form [formGroup]="addMovieForm" (ngSubmit)="submitHandler()">
+          <ion-input fill="outline" label="Titre" labelPlacement="floating" formControlName="titre"></ion-input>
+          <ion-input fill="outline" label="Genres" labelPlacement="floating" formControlName="genres"></ion-input>
+          <ion-input fill="outline" label="Acteurs" labelPlacement="floating" formControlName="acteurs"></ion-input>
+          <ion-input fill="outline" label="Année" labelPlacement="floating" type="number"
+            formControlName="annee"></ion-input>
+          <ion-input fill="outline" label="Lien de l'affiche (optionnel)" labelPlacement="floating" type="url"
+            formControlName="affiche"></ion-input>
+
+          <ion-button type="submit" expand="block" [disabled]="addMovieForm.invalid">
+            <ion-icon slot="start" name="add"></ion-icon>
+            Ajouter le film
+          </ion-button>
+        </form>
+      </ion-card-content>
+    </ion-card>
+
+
+
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Utilisateurs</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        @if (tabUsers().length == 0) {
+        <p>Aucun utilisateur</p>
+        }
+        <ion-list>
+          @for (user of tabUsers(); track user.uid) {
+          <ion-item>
+            <ion-avatar slot="start">
+              <img [src]="user.photo" />
+            </ion-avatar>
+            <ion-label>
+              <h3>{{ user.prenom }} {{ user.nom }}</h3>
+              <p>{{ user.email }}</p>
+              <p [class.inactif]="!user.active">
+                {{ user.active ? 'Actif' : 'Désactivé' }}
+              </p>
+            </ion-label>
+            <ion-button slot="end" fill="outline" [color]="user.active ? 'danger' : 'success'" (click)="changerEtat(user)">
+              <ion-icon slot="start" [name]="user.active ? 'ban' : 'checkmark-circle'"></ion-icon>
+              {{ user.active ? 'Désactiver' : 'Activer' }}
+            </ion-button>
+          </ion-item>
+          }
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

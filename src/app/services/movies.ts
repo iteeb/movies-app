@@ -9,18 +9,19 @@ export class MovieService {
   private apiKey = environment.tmdbApiKey;
 
   async getAllMovies() {
-    const snap = await getDocs(collection(this.db, 'movies'));
-    return snap.docs.map((doc) => doc.data() as Movie);
+    const result = await getDocs(collection(this.db, 'movies'));
+    return result.docs.map((doc) => doc.data() as Movie);
   }
 
   async addMovie(movie: Movie) {
+    if (!movie.id) {
+      movie.id = doc(collection(this.db, 'movies')).id;
+    }
     await setDoc(doc(this.db, 'movies', movie.id), movie);
   }
 
   async importFromTmdb(page: number = 1) {
-    const resp = await fetch(
-      `https://api.themoviedb.org/3/movie/popular?api_key=${this.apiKey}&page=${page}`,
-    );
+    const resp = await fetch(`https://api.themoviedb.org/3/movie/popular?api_key=${this.apiKey}&page=${page}`);
     const data = await resp.json();
 
     for (const movie of data.results) {
