@@ -1,5 +1,5 @@
 import { Service } from '@angular/core';
-import { collection, doc, getDocs, getFirestore, setDoc } from 'firebase/firestore';
+import { collection, doc, getDocs, getDoc, getFirestore, setDoc } from 'firebase/firestore';
 import { Movie } from '../models/movie';
 import { environment } from '../../environments/environment';
 
@@ -42,5 +42,10 @@ export class MovieService {
 
       await this.addMovie(film);
     }
+  }
+
+  async getMovieById(id: string) {
+    const result = await getDoc(doc(this.db, 'movies', id));
+    return result.data() as Movie;
   }
 }

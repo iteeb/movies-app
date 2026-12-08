@@ -26,4 +26,12 @@ export const routes: Routes = [
     path: 'admin',
     loadComponent: () => import('./pages/admin/admin.page').then((m) => m.AdminPage),
   },
+  {
+    path: 'movie-detail/:id',
+    loadComponent: () => import('./pages/movie-detail/movie-detail.page').then((m) => m.MovieDetailPage),
+  },
+  {
+    path: 'matching',
+    loadComponent: () => import('./pages/matching/matching.page').then((m) => m.MatchingPage),
+  },
 ];

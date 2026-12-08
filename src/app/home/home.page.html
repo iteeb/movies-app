@@ -12,6 +12,10 @@
     <ion-button slot="end" fill="clear" (click)="logout()">
       <ion-icon slot="icon-only" name="log-out"></ion-icon>
     </ion-button>
+
+    <ion-button slot="end" fill="clear" (click)="voirMatching()">
+      <ion-icon slot="icon-only" name="person"></ion-icon>
+    </ion-button>
   </ion-toolbar>
 </ion-header>
 
@@ -31,9 +35,9 @@
         @for (film of tabMovies(); track film.id) {
         <ion-col size="6" size-md="4" size-lg="3">
           <ion-card>
-            <img [src]="film.affiche" />
-            <ion-card-header>
-              <ion-card-title class="titre">{{ film.titre }}</ion-card-title>
+            <img [src]="film.affiche" (click)="voirDetail(film.id)" />
+            <ion-card-header  (click)="voirDetail(film.id)">
+              <ion-card-title class="titre" (click)="voirDetail(film.id)" >{{ film.titre }}</ion-card-title>
               <ion-card-subtitle>{{ film.annee }}</ion-card-subtitle>
             </ion-card-header>
             <ion-card-content>

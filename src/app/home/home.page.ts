@@ -132,13 +132,20 @@ export class HomePage implements OnInit {
   allerAdmin() {
     this.router.navigate(['/admin']);
   }
-  
+
   logout() {
     this.authSer.logout().then(() => {
       this.router.navigate(['/signin']);
     });
   }
- 
+
+  voirDetail(id: string) {
+    this.router.navigate(['/movie-detail', id]);
+  }
+
+  voirMatching() {
+    this.router.navigate(['/matching']);
+  }
 }
 
 

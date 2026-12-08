@@ -1,0 +1,44 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-button slot="start" fill="clear" (click)="retour()">
+      <ion-icon slot="icon-only" name="arrow-back"></ion-icon>
+    </ion-button>
+    <ion-title>Détails du film</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  @if (film()) {
+  <div class="detail">
+    @if (film()!.affiche) {
+    <img class="affiche" [src]="film()!.affiche" />
+    }
+
+    <h1>{{ film()!.titre }}</h1>
+
+    <p class="infos">
+      {{ film()!.annee }}
+      @if (film()!.note) {
+      <span class="note">
+        <ion-icon name="star"></ion-icon> {{ film()!.note!.toFixed(1) }}
+      </span>
+      }
+    </p>
+
+    <ion-button expand="block" shape="round" (click)="toggleFavori()">
+      <ion-icon slot="start" [name]="isFav() ? 'heart' : 'heart-outline'"></ion-icon>
+      {{ isFav() ? 'Retirer des favoris' : 'Ajouter aux favoris' }}
+    </ion-button>
+
+    <h3>Genres</h3>
+    @for (genre of film()!.genres; track genre) {
+    <ion-chip color="danger">{{ genre }}</ion-chip>
+    }
+
+    <h3>Acteurs</h3>
+    @for (acteur of film()!.acteurs; track acteur) {
+    <ion-chip color="warning">{{ acteur }}</ion-chip>
+    }
+  </div>
+  }
+</ion-content>

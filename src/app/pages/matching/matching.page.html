@@ -1,0 +1,44 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-button slot="start" fill="clear" (click)="retour()">
+      <ion-icon slot="icon-only" name="arrow-back"></ion-icon>
+    </ion-button>
+    <ion-title>Matching</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="ion-margin">
+    @if (chargement()) {
+    <p class="ion-text-center">Calcul en cours...</p>
+    } @else if (tabMatches().length == 0) {
+    <p class="ion-text-center">
+      Aucun utilisateur avec {{ matchingSer.seuil }} de correspondance ou plus. Ajoute plus de
+      films à tes favoris !
+    </p>
+    }
+
+    @for (match of tabMatches(); track match.user.uid) {
+    <ion-card>
+      <ion-card-content>
+        <div class="entete">
+          <img class="photo" [src]="match.user.photo" />
+          <div class="nom">
+            <h3>{{ match.user.prenom }} {{ match.user.nom }}</h3>
+            <span class="score">{{ match.score | number: '1.0-0' }}% de correspondance</span>
+          </div>
+        </div>
+
+        <ion-progress-bar [value]="match.score / 100" color="danger"></ion-progress-bar>
+
+        @if (match.filmsCommuns.length > 0) {
+        <p class="label">Films en commun :</p>
+        @for (film of match.filmsCommuns; track film.id) {
+        <ion-chip color="warning">{{ film.titre }}</ion-chip>
+        }
+        }
+      </ion-card-content>
+    </ion-card>
+    }
+  </div>
+</ion-content>

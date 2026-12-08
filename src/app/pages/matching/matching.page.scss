@@ -1,0 +1,42 @@
+ion-content {
+    --background: #141414;
+    color: #ffffff;
+}
+
+ion-card {
+    --background: #1f1f1f;
+    --color: #ffffff;
+}
+
+.entete {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.photo {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #e50914;
+    margin-right: 12px;
+}
+
+h3 {
+    margin: 0;
+}
+
+.score {
+    color: #f5c518;
+    font-weight: 700;
+}
+
+.label {
+    color: #b3b3b3;
+    margin: 12px 0 4px;
+}
+p{
+    color: #ffffff;
+    margin: 0;
+}

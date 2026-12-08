@@ -1,0 +1,44 @@
+ion-content {
+  --background: #141414;
+  color: #ffffff;
+}
+
+.detail {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.affiche {
+  width: 100%;
+  border-radius: 12px;
+}
+
+h1 {
+  margin: 16px 0 4px;
+  font-weight: 800;
+}
+
+h3 {
+  margin: 20px 0 6px;
+  color: #f5c518;
+}
+
+.infos {
+  color: #b3b3b3;
+  margin: 0 0 16px;
+}
+
+.note {
+  margin-left: 12px;
+  color: #f5c518;
+}
+
+ion-button {
+  --background: #e50914;
+  --color: #ffffff;
+}
+
+h1{
+  color: #ffffff;
+}
